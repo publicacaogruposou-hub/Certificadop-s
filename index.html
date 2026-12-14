@@ -15,6 +15,12 @@
 </head>
 <body>
   <header class="faixa">
+    <!-- elementos decorativos da marca -->
+    <div class="faixa__deco" aria-hidden="true">
+      <span class="faixa__marca">PÓS</span>
+      <span class="faixa__canto"></span>
+      <span class="faixa__canto faixa__canto--claro"></span>
+    </div>
     <div class="faixa__conteudo">
       <img class="logo" src="logo-sou-pos.png" alt="Sou Pós" width="200" height="40"
            onerror="this.hidden=true; document.querySelector('.logo-texto').hidden=false;">
@@ -31,6 +37,8 @@
         <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
         <p>A SOLICITAÇÃO DO CERTIFICADO SOMENTE PODERÁ SER REALIZADA POR ALUNOS QUE TENHAM CUMPRIDO, NO MÍNIMO, 6 MESES E, NO MÁXIMO, 12 MESES DE CURSO DE PÓS-GRADUAÇÃO.</p>
       </div>
+
+      <div class="progresso" aria-hidden="true"><div class="progresso__barra" id="progresso"></div></div>
 
       <div class="alerta" id="alerta" role="alert" hidden></div>
 

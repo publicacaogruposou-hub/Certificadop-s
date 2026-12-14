@@ -222,6 +222,29 @@
   ['nascimento', 'solicitacao'].forEach(function (id) { document.getElementById(id).max = max; });
   atualizarDatas();
 
+  /* ---------- barra de progresso e ✓ nos campos ---------- */
+  var barra = document.getElementById('progresso');
+  var obrigatorios = campos.filter(function (el) { return el.required; });
+
+  function atualizarProgresso() {
+    var prontos = 0;
+    obrigatorios.forEach(function (el) { if (el.value.trim() && validar(el, true) === true) prontos++; });
+    var pct = obrigatorios.length ? Math.round(prontos / obrigatorios.length * 100) : 0;
+    if (barra) {
+      barra.style.width = pct + '%';
+      barra.classList.toggle('completo', pct === 100);
+    }
+    // ✓ nos campos de texto preenchidos corretamente
+    campos.forEach(function (el) {
+      if (el.tagName !== 'INPUT' || el.type === 'date') return;
+      var ok = !!el.value.trim() && validar(el, true) === true;
+      campoDe(el).classList.toggle('valido', ok);
+    });
+  }
+  form.addEventListener('input', atualizarProgresso);
+  form.addEventListener('change', atualizarProgresso);
+  atualizarProgresso();
+
   /* ---------- envio ---------- */
   function montarDados() {
     var dados = {};
@@ -257,6 +280,7 @@
       s.dispatchEvent(new Event('change', { bubbles: true }));
     });
     atualizarDatas();
+    atualizarProgresso();
   }
 
   function fecharModal() {

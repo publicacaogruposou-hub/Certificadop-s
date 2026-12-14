@@ -395,12 +395,160 @@ select option { color: var(--texto); }
   color: var(--suave);
 }
 
+/* =====================================================================
+   IDENTIDADE "MARCA EM DESTAQUE"
+   Canto laranja do Ó do logo como elemento gráfico, "PÓS" em
+   marca-d'água, fundo pontilhado e campos que "acendem" ao clicar.
+   ===================================================================== */
+:root {
+  --campo-bg: #F5F8F9;
+  --campo-linha: #DCE5E9;
+}
+
+body {
+  background-color: var(--fundo);
+  background-image: radial-gradient(rgba(0, 48, 61, .075) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* Faixa */
+.faixa {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--petroleo) 0%, var(--petroleo-2) 100%);
+  padding: 36px 20px 120px;
+}
+.faixa__conteudo { position: relative; z-index: 1; }
+.faixa__deco { position: absolute; inset: 0; pointer-events: none; }
+.faixa__marca {
+  position: absolute;
+  right: max(-30px, calc(50% - 560px));
+  top: -46px;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 290px;
+  line-height: 1;
+  letter-spacing: -.04em;
+  color: rgba(255, 255, 255, .05);
+  user-select: none;
+}
+.faixa__canto {
+  position: absolute;
+  right: calc(50% - 560px);   /* ao lado do cartão, em telas largas */
+  bottom: -34px;
+  width: 92px; height: 112px;
+  background: var(--laranja-logo);
+  transform: skewX(-8deg);
+  opacity: .92;
+  animation: canto-entra .9s .15s cubic-bezier(.2, 1.2, .4, 1) both;
+}
+.faixa__canto--claro {
+  right: calc(50% - 300px);
+  top: 44px; bottom: auto;
+  width: 40px; height: 50px;
+  background: rgba(255, 255, 255, .12);
+  transform: none;
+  animation-delay: .3s;
+}
+@keyframes canto-entra { from { transform: translateY(40px) skewX(-8deg); opacity: 0; } }
+
+/* Cartão e título */
+.cartao {
+  position: relative;
+  margin-top: -84px;
+  border-radius: 22px;
+  box-shadow: 0 2px 0 rgba(0, 48, 61, .04), 0 24px 60px rgba(0, 48, 61, .14);
+}
+.titulo { display: flex; align-items: center; gap: 12px; }
+.titulo::before {
+  content: "";
+  flex: none;
+  width: 6px; height: 28px;
+  border-radius: 3px;
+  background: var(--laranja-logo);
+}
+
+/* Barra de progresso (sem texto) */
+.progresso {
+  height: 5px;
+  border-radius: 5px;
+  background: #E6EDF0;
+  overflow: hidden;
+  margin: -10px 0 24px;
+}
+.progresso__barra {
+  height: 100%;
+  width: 0;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--turquesa), #19B3D6);
+  transition: width .45s cubic-bezier(.22, 1, .36, 1);
+}
+.progresso__barra.completo { background: linear-gradient(90deg, var(--turquesa), #19B3D6 70%, var(--laranja-logo)); }
+
+/* Campos que "acendem" */
+.grade input,
+.selecao__gatilho {
+  background-color: var(--campo-bg);
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--campo-linha);
+  transition: background-color .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.grade input:hover,
+.selecao__gatilho:hover { border-color: transparent; box-shadow: inset 0 0 0 1.5px #C3D2D8; }
+.grade input:focus,
+.selecao__gatilho:focus-visible,
+.selecao.aberta .selecao__gatilho {
+  background-color: #fff;
+  border-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--turquesa), 0 6px 16px rgba(0, 136, 171, .12);
+}
+.data.vazio::before { background: var(--campo-bg); }
+.campo.com-erro input,
+.campo.com-erro .selecao__gatilho { border-color: transparent; box-shadow: inset 0 0 0 2px var(--erro); }
+.campo.com-erro input:focus,
+.campo.com-erro .selecao__gatilho:focus-visible { box-shadow: inset 0 0 0 2px var(--erro), 0 0 0 3px rgba(198, 40, 40, .15); }
+
+/* Rótulo do campo ativo em turquesa */
+.campo label { transition: color .2s ease; }
+.campo:focus-within label { color: var(--turquesa); }
+.campo.com-erro:focus-within label { color: var(--erro); }
+
+/* ✓ dentro do campo preenchido corretamente */
+.campo.valido input:not([type="date"]) {
+  padding-right: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Ccircle cx='11' cy='11' r='10' fill='%23E3F4F8'/%3E%3Cpath d='M6.5 11.2l3 3 6-6.2' fill='none' stroke='%230088AB' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+/* Botão com leve brilho ao passar o mouse */
+.botao { position: relative; overflow: hidden; box-shadow: 0 8px 20px rgba(201, 74, 18, .25); }
+.botao::after {
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .28), transparent);
+  transform: skewX(-20deg);
+  transition: left .6s ease;
+}
+.botao:hover::after { left: 120%; }
+
+/* Telas médias: o canto laranja sobe para ficar visível acima do cartão */
+@media (max-width: 1179px) {
+  .faixa__canto { right: 28px; bottom: 96px; width: 56px; height: 68px; }
+  .faixa__canto--claro { right: 100px; top: 30px; bottom: auto; width: 32px; height: 40px; }
+}
+
 /* ---------- Celular ---------- */
 @media (max-width: 720px) {
   .faixa { padding: 22px 18px 84px; }
+  .faixa__marca { font-size: 170px; top: -20px; right: -24px; }
+  .faixa__canto { right: 20px; top: 22px; bottom: auto; width: 26px; height: 32px; }
+  .faixa__canto--claro { display: none; }
   .logo { height: 32px; }
-  .cartao { width: calc(100% - 24px); padding: 24px 18px 28px; border-radius: 14px; }
-  .titulo { font-size: 20px; }
+  .cartao { width: calc(100% - 24px); padding: 24px 18px 28px; border-radius: 16px; margin-top: -56px; }
+  .titulo { font-size: 20px; align-items: flex-start; }
+  .titulo::before { height: 22px; margin-top: 2px; }
   .aviso p { font-size: 14px; }
   .grade { grid-template-columns: 1fr; gap: 16px; }
 }
