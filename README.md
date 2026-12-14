@@ -10,6 +10,7 @@ Cada resposta é enviada ao n8n, que grava uma linha na aba **NOVAS SOLICITAÇÕ
 | `index.html` | A página: textos, campos e opções das listas |
 | `styles.css` | O visual (cores, fontes, layout) |
 | `script.js` | Máscaras, validação e envio |
+| `selecao.js` | Listas de seleção com animação em pilha (biblioteca [Motion](https://motion.dev), carregada do jsDelivr; se não carregar, as listas funcionam sem animação) |
 | `config.js` | **Só o endereço do webhook do n8n** |
 | `logo-sou-pos.png` | Logo (versão branca com laranja) |
 

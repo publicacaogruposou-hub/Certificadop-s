@@ -8,6 +8,7 @@
     obrigatorio: 'Este campo é obrigatório.',
     cpf: 'Insira um CPF válido.',
     telefone: 'Insira um telefone válido.',
+    ddd: 'Insira um DDD válido.',
     email: 'Insira um e-mail válido.',
     cep: 'Insira um CEP válido.',
     data: 'Insira uma data válida.',
@@ -84,7 +85,33 @@
       var depois = mascaras[id](antes);
       if (antes !== depois) el.value = depois;
     });
+    // Backspace logo depois de ")", espaço, "." ou "-" apaga o número anterior
+    // (sem isso a máscara recolocaria o símbolo e o apagar "travaria").
+    el.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Backspace' || el.selectionStart !== el.selectionEnd) return;
+      var pos = el.selectionStart;
+      while (pos > 0 && /\D/.test(el.value[pos - 1])) pos--;
+      if (pos !== el.selectionStart) el.setSelectionRange(pos, pos);
+    });
   });
+
+  // Telefone: ao clicar, mostra o exemplo do formato, como na ClickUp.
+  var tel = document.getElementById('telefone');
+  tel.addEventListener('focus', function () { tel.placeholder = '(11) 96123-4567'; });
+  tel.addEventListener('blur', function () { tel.placeholder = 'Inserir telefone'; });
+
+  // DDDs válidos no Brasil (Anatel)
+  var DDDS = ('11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 ' +
+              '51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 ' +
+              '91 92 93 94 95 96 97 98 99').split(' ');
+
+  function telefoneValido(v) {
+    var n = digitos(v);
+    if (n.length !== 10 && n.length !== 11) return MSG.telefone;
+    if (DDDS.indexOf(n.slice(0, 2)) === -1) return MSG.ddd;
+    if (n.length === 11 && n[2] !== '9') return MSG.telefone; // celular começa com 9
+    return true;
+  }
 
   /* ---------- validadores de formato ---------- */
   function cpfValido(v) {
@@ -101,7 +128,7 @@
 
   var formatos = {
     cpf: function (v) { return cpfValido(v) || MSG.cpf; },
-    telefone: function (v) { var n = digitos(v).length; return (n === 10 || n === 11) || MSG.telefone; },
+    telefone: telefoneValido,
     email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || MSG.email; },
     cep: function (v) { return digitos(v).length === 8 || MSG.cep; }
   };
