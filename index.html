@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solicitação de Certificado de Pós-Graduação | Sou Pós</title>
+  <meta name="description" content="Formulário de solicitação de certificado de pós-graduação da Sou Pós.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#00303D">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300303D'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23fff' text-anchor='middle'%3ESP%3C/text%3E%3Crect x='21' y='19' width='5' height='6' fill='%23F05A28'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="faixa">
+    <div class="faixa__conteudo">
+      <img class="logo" src="logo-sou-pos.png" alt="Sou Pós" width="200" height="40"
+           onerror="this.hidden=true; document.querySelector('.logo-texto').hidden=false;">
+      <span class="logo-texto" hidden aria-label="Sou Pós">SOU P<span class="logo-texto__o">Ó</span>S</span>
+      <p class="faixa__sub">Sou Concurseiro e Vou Passar · Pós-graduação</p>
+    </div>
+  </header>
+
+  <main class="cartao" id="cartao">
+    <section id="tela-formulario">
+      <h1 class="titulo">SOLICITAÇÃO DE CERTIFICADO DE PÓS-GRADUAÇÃO</h1>
+
+      <div class="aviso" role="note">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <p>A SOLICITAÇÃO DO CERTIFICADO SOMENTE PODERÁ SER REALIZADA POR ALUNOS QUE TENHAM CUMPRIDO, NO MÍNIMO, 6 MESES E, NO MÁXIMO, 12 MESES DE CURSO DE PÓS-GRADUAÇÃO.</p>
+      </div>
+
+      <div class="alerta" id="alerta" role="alert" hidden></div>
+
+      <form id="form" novalidate>
+        <!-- Campo invisível anti-robô: pessoas não veem nem preenchem -->
+        <div class="armadilha" aria-hidden="true">
+          <label for="website">Não preencha este campo</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="grade">
+          <div class="campo">
+            <label for="nome">NOME<span class="obrig" aria-hidden="true">*</span></label>
+            <input id="nome" name="nome" type="text" placeholder="Insira seu nome completo" autocomplete="name" required>
+          </div>
+
+          <div class="campo">
+            <label for="cpf">CPF<span class="obrig" aria-hidden="true">*</span></label>
+            <input id="cpf" name="cpf" type="text" inputmode="numeric" placeholder="Insira seu CPF sem traços e pontos" required data-valida="cpf">
+          </div>
+
+          <div class="campo">
+            <label for="rg">RG<span class="obrig" aria-hidden="true">*</span></label>
+            <input id="rg" name="rg" type="text" placeholder="Insira seu RG" required>
+          </div>
+
+          <div class="campo">
+            <label for="nascimento">DATA DE NASCIMENTO<span class="obrig" aria-hidden="true">*</span></label>
+            <div class="data" data-placeholder="Insira sua data de nascimento">
+              <input id="nascimento" name="nascimento" type="date" min="1900-01-01" autocomplete="bday" required>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="telefone">TELEFONE<span class="obrig" aria-hidden="true">*</span></label>
+            <div class="telefone">
+              <span class="telefone__pais" aria-hidden="true">
+                <svg viewBox="0 0 28 20" width="22" height="16"><rect width="28" height="20" rx="2" fill="#009C3B"/><path d="M14 3 25 10 14 17 3 10z" fill="#FFDF00"/><circle cx="14" cy="10" r="4.2" fill="#002776"/></svg>
+              </span>
+              <input id="telefone" name="telefone" type="tel" inputmode="tel" placeholder="Inserir telefone" autocomplete="tel-national" required data-valida="telefone">
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="email">E-MAIL<span class="obrig" aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" inputmode="email" placeholder="Inserir e-mail" autocomplete="email" required data-valida="email">
+          </div>
+
+          <div class="campo">
+            <label for="endereco">ENDEREÇO<span class="obrig" aria-hidden="true">*</span></label>
+            <input id="endereco" name="endereco" type="text" placeholder="Endereço, número e complemento." autocomplete="street-address" required>
+          </div>
+
+          <div class="campo">
+            <label for="cep">CEP</label>
+            <input id="cep" name="cep" type="text" inputmode="numeric" placeholder="Insira o seu CEP" autocomplete="postal-code" data-valida="cep">
+          </div>
+
+          <div class="campo">
+            <label for="curso">CURSO DE PÓS-GRADUAÇÃO<span class="obrig" aria-hidden="true">*</span></label>
+            <select id="curso" name="curso" required>
+              <option value="" selected disabled>Selecionar opção…</option>
+              <option>PÓS EM DIREITO POLICIAL</option>
+              <option>PÓS EM MARKETING DIGITAL</option>
+              <option>PÓS EM GESTÃO PÚBLICA</option>
+              <option>PÓS EM DOCÊNCIA DO ENSINO SUPERIOR</option>
+              <option>PÓS EM ENFERMAGEM EM URGÊNCIA E EMERGÊNCIA</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="tipo">TIPO DE SOLICITAÇÃO DE CERTIFICADO<span class="obrig" aria-hidden="true">*</span></label>
+            <select id="tipo" name="tipo" required>
+              <option value="" selected disabled>Selecionar opção…</option>
+              <option>CERTIFICADO DIGITAL</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="inicio">DATA DO INÍCIO DO CURSO<span class="obrig" aria-hidden="true">*</span></label>
+            <div class="data" data-placeholder="Selecionar data">
+              <input id="inicio" name="inicio" type="date" min="2000-01-01" required>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="conclusao">DATA DE CONCLUSÃO<span class="obrig" aria-hidden="true">*</span></label>
+            <div class="data" data-placeholder="Selecionar data">
+              <input id="conclusao" name="conclusao" type="date" min="2000-01-01" required>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="solicitacao">DATA DE SOLICITAÇÃO<span class="obrig" aria-hidden="true">*</span></label>
+            <div class="data" data-placeholder="Selecionar data">
+              <input id="solicitacao" name="solicitacao" type="date" min="2000-01-01" required>
+            </div>
+          </div>
+
+          <div class="campo campo--inteiro">
+            <label for="tcc">DESEJA CURSAR O MÓDULO DE TCC (TRABALHO DE CONCLUSÃO DE CURSO)?<span class="obrig" aria-hidden="true">*</span></label>
+            <p class="ajuda" id="tcc-ajuda">ESSE MÓDULO É OPCIONAL E POSSUI TAXA ADICIONAL.</p>
+            <select id="tcc" name="tcc" required aria-describedby="tcc-ajuda">
+              <option value="" selected disabled>Selecionar opção…</option>
+              <option>SIM, DESEJO CURSAR O TCC E ESTOU CIENTE DA TAXA ADICIONAL.</option>
+              <option>NÃO DESEJO CURSAR O TCC</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="botao" type="submit" id="enviar">
+          <span class="botao__texto">Enviar</span>
+        </button>
+      </form>
+    </section>
+
+    <section id="tela-sucesso" class="sucesso" hidden tabindex="-1">
+      <div class="sucesso__icone" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h2>Solicitação enviada com sucesso!</h2>
+      <p>Recebemos seus dados. A equipe pedagógica dará andamento ao seu certificado.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">© Sou Concurseiro e Vou Passar · Sou Pós</footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
