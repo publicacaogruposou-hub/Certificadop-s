@@ -70,6 +70,7 @@ body {
 }
 
 .titulo {
+  outline: none;
   font-family: var(--fonte-titulo);
   font-weight: 600;
   font-size: 24px;
@@ -326,6 +327,47 @@ select option { color: var(--texto); }
 }
 @keyframes girar { to { transform: rotate(360deg); } }
 
+/* ---------- Modal de sucesso ---------- */
+.modal {
+  width: min(460px, calc(100% - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--texto);
+  box-shadow: 0 24px 64px rgba(0, 30, 40, .35);
+}
+.modal::backdrop {
+  background: rgba(0, 30, 40, .55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.modal[open] { animation: modal-entra .8s ease-out both; }
+.modal[open]::backdrop { animation: modal-fundo .25s ease-out both; }
+.modal.saindo { animation: modal-sai .18s ease-in both; }
+.modal.saindo::backdrop { animation: modal-fundo .18s ease-in reverse both; }
+/* Salto: cai de cima, passa do ponto, quica duas vezes e assenta */
+@keyframes modal-entra {
+  0%   { opacity: 0; transform: translateY(-120px) scale(.86); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  38%  { opacity: 1; transform: translateY(18px) scale(1.03, .96); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  58%  { transform: translateY(-14px) scale(.99, 1.02); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  74%  { transform: translateY(5px) scale(1.01, .99); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  87%  { transform: translateY(-3px); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  100% { opacity: 1; transform: none; }
+}
+.modal[open] .sucesso__icone { animation: icone-pula .55s .45s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes icone-pula {
+  0%   { transform: scale(.4); opacity: 0; }
+  60%  { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes modal-sai { to { opacity: 0; transform: translateY(8px) scale(.96); } }
+@keyframes modal-fundo { from { opacity: 0; } to { opacity: 1; } }
+.modal .sucesso { padding: 36px 28px 28px; }
+.modal__fechar { margin-top: 24px; height: 50px; }
+.modal .sucesso__icone svg { animation: check-desenha .4s .75s ease-out both; stroke-dasharray: 24; }
+@keyframes check-desenha { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+
 /* ---------- Sucesso ---------- */
 .sucesso { text-align: center; padding: 32px 8px 16px; outline: none; }
 .sucesso__icone {
@@ -364,5 +406,7 @@ select option { color: var(--texto); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation-duration: 1.5s !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  /* o indicador de "Enviando…" continua girando, mais devagar */
+  .botao.carregando::before { animation: girar 1.6s linear infinite !important; }
 }

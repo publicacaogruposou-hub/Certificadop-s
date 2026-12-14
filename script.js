@@ -38,7 +38,7 @@
   var botao = document.getElementById('enviar');
   var alerta = document.getElementById('alerta');
   var telaForm = document.getElementById('tela-formulario');
-  var telaSucesso = document.getElementById('tela-sucesso');
+  var modal = document.getElementById('modal-sucesso');
 
   /* ---------- utilidades ---------- */
   function digitos(v) { return (v || '').replace(/\D/g, ''); }
@@ -245,11 +245,44 @@
     botao.querySelector('.botao__texto').textContent = sim ? 'Enviando…' : 'Enviar';
   }
 
-  function mostrarSucesso() {
-    telaForm.hidden = true;
-    telaSucesso.hidden = false;
-    telaSucesso.focus();
+  // Depois do envio: limpa o formulário (evita reenviar o mesmo pedido)
+  // e mostra a mensagem de sucesso em um modal.
+  function limparFormulario() {
+    form.reset();
+    campos.forEach(limparErro);
+    alerta.hidden = true;
+    document.getElementById('solicitacao').value = hojeISO();
+    // avisa as listas animadas (selecao.js) e os campos de data
+    Array.prototype.forEach.call(form.querySelectorAll('select'), function (s) {
+      s.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    atualizarDatas();
+  }
+
+  function fecharModal() {
+    if (!modal.open || modal.classList.contains('saindo')) return;
+    var fim = function () {
+      modal.classList.remove('saindo');
+      modal.close();
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { fim(); return; }
+    modal.classList.add('saindo');
+    setTimeout(fim, 180);
+  }
+
+  modal.addEventListener('close', function () {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    telaForm.querySelector('.titulo').focus({ preventScroll: true });
+  });
+  modal.addEventListener('cancel', function (ev) { ev.preventDefault(); fecharModal(); }); // tecla Esc
+  modal.addEventListener('click', function (ev) { if (ev.target === modal) fecharModal(); }); // clique fora
+  document.getElementById('modal-fechar').addEventListener('click', fecharModal);
+
+  function mostrarSucesso() {
+    limparFormulario();
+    if (typeof modal.showModal === 'function') modal.showModal();
+    else modal.setAttribute('open', '');
+    document.getElementById('modal-fechar').focus();
   }
 
   function webhookConfigurado() {
