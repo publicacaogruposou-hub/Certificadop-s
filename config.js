@@ -4,4 +4,4 @@
 //  (use a "Production URL", com o fluxo ativado).
 //  Exemplo: "https://seu-n8n.com/webhook/certificado-pos"
 // =====================================================================
-window.WEBHOOK_URL = "COLE_AQUI_O_ENDERECO_DO_N8N";
+window.WEBHOOK_URL = "https://webhook.manager01.scvpgti.com.br/webhook/07cc05aa-65b5-4ec3-9946-f07dfd9547dc";
